@@ -1,29 +1,134 @@
+
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: Add your project name and describe the actual service below. -->
-  <title>Your Project Name</title>
-  <link rel="stylesheet" href="/web/style.css">
-  <script src="/web/chat.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>BantayBayan</title>
+
+    <link rel="stylesheet" href="/web/style.css">
+    <script src="/web/chat.js" defer></script>
 </head>
+
 <body>
-  <main>
-    <header>
-      <div>
-        <h1>Meow :3</h1>
-        <p>Describe what your chatbot helps users do.</p>
-      </div>
-      <button type="button" id="reset" disabled>New conversation</button>
-    </header>
-    <p id="status" role="status">Connecting…</p>
-    <section id="messages" aria-label="Conversation" aria-live="polite"></section>
-    <form id="chat">
-      <label for="message">Your message</label>
-      <textarea id="message" rows="2" maxlength="1500" required></textarea>
-      <button id="send" disabled>Send</button>
-    </form>
-  </main>
+
+    <main class="container">
+
+        <!-- SIDEBAR -->
+        <aside id="box1">
+
+            <!-- BRAND NAME -->
+            <div class="sidebar-header">
+                <h2>BantayBayan</h2>
+                <p>Public Infrastructure Transparency</p>
+            </div>
+
+            <hr>
+
+            <!-- ABOUT US -->
+            <h3>ABOUT US</h3>
+
+            <p style="font-size: 13px;">
+                Meet Kireah, BantayBayan's virtual assistant! Kireah helps
+                citizens access, understand, and compare public infrastructure
+                x   project records.
+            </p>
+
+
+
+            <hr>
+
+            <!-- DATASET INFORMATION -->
+            <h3>KNOWLEDGE BASE</h3>
+
+            <p style="font-size: 13px;">
+                Explore available government infrastructure
+                project records, including project details,
+                budgets, contractors, locations, and progress.
+            </p>
+
+            <hr>
+
+            <button type="button" id="reset">
+                 + New Conversation
+            </button>
+
+
+        </aside>
+
+
+        <!-- MAIN CHAT SECTION -->
+        <section class="main-chat">
+
+            <!-- HEADER -->
+            <header id="box2">
+
+            <!-- LOGO PLACEHOLDER -->
+            <div class="logo-placeholder">
+                <!-- Paste your logo image here later -->
+            </div>
+
+            <!-- WELCOME TEXT -->
+            <div class="header-text">
+                <h1>Welcome to BantayBayan!</h1>
+
+                <p>
+                    Your guide to understanding public
+                    infrastructure projects in the Philippines.
+                </p>
+            </div>
+
+            </header>
+
+
+            <!-- CHAT AREA -->
+            <section id="box3">
+
+                <p id="status" role="status">
+                    Connecting...
+                </p>
+
+                <section id="messages"
+                         aria-label="Conversation"
+                         aria-live="polite">
+                </section>
+
+            </section>
+
+
+            <!-- MESSAGE INPUT -->
+            <div id="box4">
+
+                <form id="chat">
+
+                    <label for="message">
+                        Ask Kireah About Your Concerns!
+                    </label>
+
+                    <div class="input-area">
+
+                        <textarea
+                            id="message"
+                            rows="2"
+                            maxlength="1500"
+                            placeholder="Ask about infrastructure projects, budgets, contractors, or project records..."
+                            required></textarea>
+
+                        <button id="send" disabled>
+                            Send
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
 </body>
 </html>
