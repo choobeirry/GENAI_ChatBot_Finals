@@ -15,7 +15,7 @@ function addMessage(role, message) {
   const row = document.createElement("article");
   row.className = role;
   // Plain text keeps user and model text from becoming executable HTML.
-  row.textContent = (role === "user" ? "You: " : "Chatbot: ") + message;
+  row.textContent = (role === "user" ? "You: " : "Kireah: ") + message;
   messages.append(row);
 }
 
