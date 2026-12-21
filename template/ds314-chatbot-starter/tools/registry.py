@@ -30,3 +30,5 @@ class Tool:
 # Define input models with extra="forbid", validate required fields, and match
 # field names to the function's parameters.
 TOOLS: dict[str, Tool] = {}
+
+
