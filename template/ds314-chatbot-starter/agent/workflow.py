@@ -50,7 +50,7 @@ def execute_tool(state):
             args = tool.inputs.model_validate(decision["args"])
             result = tool.run(**args.model_dump())
             # TODO: Make each custom tool return only the small result the model needs.
-            if len(json.dumps(result, ensure_ascii=False)) > 4000:
+            if len(json.dumps(result, ensure_ascii=False)) > 12000:
                 result = {"status": "error", "detail": "The tool result is too large. Narrow the request."}
         except ValidationError:
             result = {"status": "error", "detail": "Tool inputs are missing or invalid."}
