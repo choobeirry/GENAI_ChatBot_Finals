@@ -9,7 +9,10 @@
     <title>BantayBayan</title>
 
     <link rel="stylesheet" href="/web/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
     <script src="/web/chat.js" defer></script>
+
 </head>
 
 <body>
@@ -19,10 +22,13 @@
         <!-- SIDEBAR -->
         <aside id="box1">
 
-            <!-- BRAND NAME -->
+             <!-- BRAND NAME -->
             <div class="sidebar-header">
-                <h2>BantayBayan</h2>
-                <p>Public Infrastructure Transparency</p>
+                <div class="sidebar-brand">
+                    <img src="web/img/logo.png" alt="BantayBayan logo" class="sidebar-logo">
+                    <h2>BantayBayan</h2>
+                </div>
+                <p class="sidebar-subtitle">Public Infrastructure Transparency</p>
             </div>
 
             <hr>

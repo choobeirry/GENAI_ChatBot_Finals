@@ -11,12 +11,44 @@ function setBusy(busy) {
   send.disabled = busy;
 }
 
+function formatFallbackMarkdown(text) {
+  const escaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  return escaped
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\n/g, "<br>");
+}
+
 function addMessage(role, message) {
   const row = document.createElement("article");
   row.className = role;
-  // Plain text keeps user and model text from becoming executable HTML.
-  row.textContent = (role === "user" ? "You: " : "Kireah: ") + message;
+
+  if (role === "user") {
+    row.textContent = "You: " + message;
+  } else {
+    const label = document.createElement("strong");
+    label.textContent = "Kireah: ";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    if (window.marked && window.DOMPurify) {
+      const rawHtml = window.marked.parse(message, { breaks: true, gfm: true });
+      content.innerHTML = window.DOMPurify.sanitize(rawHtml);
+    } else {
+      content.innerHTML = formatFallbackMarkdown(message);
+    }
+
+    row.append(label, content);
+  }
+
   messages.append(row);
+  messages.scrollTop = messages.scrollHeight;
 }
 
 async function request(path, body) {

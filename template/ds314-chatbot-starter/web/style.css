@@ -18,13 +18,13 @@
 body {
     margin: 0;
     padding: 20px;
-    min-height: 100vh;
+    height: 100vh; /* Fixed to viewport height */
+    overflow: hidden; /* Prevents the outer webpage from scrolling */
 
     display: flex;
     align-items: center;
     justify-content: center;
 }
-
 
 /* MAIN CONTAINER */
 
@@ -32,7 +32,19 @@ body {
     display: flex;
     width: 100%;
     max-width: 1500px;
-    min-height: 90vh;
+    height: 92vh; /* Changed from min-height to height */
+    gap: 10px;
+}
+
+/* MAIN CHAT */
+
+.main-chat {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 0; /* Crucial: allows flex children (#box3/#messages) to shrink and scroll */
     gap: 10px;
 }
 
@@ -116,7 +128,10 @@ body {
     height: 85px;
     min-width: 85px;
 
-    background-img: url("img/logo.png");
+    background-image: url("img/logo2.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
     border-radius: 10px;
 
     display: flex;
@@ -328,4 +343,60 @@ button:disabled {
 #reset:disabled {
     opacity: 0.55;
     cursor: default;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar-logo {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.sidebar-brand h2 {
+    margin: 0;
+    line-height: 1.15;
+}
+
+.sidebar-subtitle {
+    margin: 4px 0 0 0;
+}
+
+article.assistant {
+    white-space: normal;
+}
+
+.message-content p {
+    margin: 0.4rem 0;
+}
+
+.message-content ul,
+.message-content ol {
+    margin: 0.4rem 0;
+    padding-left: 1.4rem;
+}
+
+.message-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6rem 0;
+    font-size: 0.9rem;
+}
+
+.message-content th,
+.message-content td {
+    border: 1px solid #c8dbd1;
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+}
+
+.message-content th {
+    background-color: #d8e7eb;
+    color: #174C53;
 }

@@ -7,7 +7,8 @@ import pandas as pd
 from tools.chroma_store import get_collection
 
 
-PARQUET_PATH = Path("knowledge/cleaned_dpwh.parquet")
+BASE_DIR = Path(__file__).resolve().parent.parent
+PARQUET_PATH = BASE_DIR / "knowledge" / "cleaned_dpwh.parquet"
 
 DISPLAY_FIELDS = [
     "contractId",
@@ -370,10 +371,10 @@ def search(query: str, limit: int = 5) -> list[dict]:
         print("CHROMA: No matching project results. Using Parquet fallback.")
 
     except Exception as exc:
-        print(
-            "RETRIEVAL ERROR:",
-            f"Chroma query fallback ({type(exc).__name__})"
-        )
+        import traceback
+        print("RETRIEVAL ERROR:", type(exc).__name__, exc)
+        traceback.print_exc()
+
 
     # Fallback to the cleaned Parquet dataset.
     df = _load_df()

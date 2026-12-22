@@ -6,3 +6,4 @@ langchain-google-genai==4.5.0
 python-dotenv==1.2.4
 pandas==3.1.2
 chromadb==1.5.9
+pyarrow
