@@ -34,19 +34,28 @@ def chunk_markdown(path: Path, chunk_size: int = 900, overlap: int = 120):
     return chunks
 
 
+def _to_chroma_scalar(val):
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return val
+    if hasattr(val, "item"):
+        val = val.item()
+        if isinstance(val, (bool, int, float)):
+            return val
+    return str(val)
+
+
 def ingest_knowledge(batch_size: int = 250) -> int:
     collection = get_collection()
     records = []
 
-    # 1. Load your .md guides
+    # 1. Load markdown guides
     for md_path in sorted(KNOWLEDGE_DIR.glob("*.md")):
         records.extend(chunk_markdown(md_path))
 
-    # 2. Load your cleaned parquet (falls back to raw if cleaned isn't there)
+    # 2. Load only cleaned_dpwh.parquet
     parquet_path = KNOWLEDGE_DIR / "cleaned_dpwh.parquet"
-    if not parquet_path.exists():
-        parquet_path = KNOWLEDGE_DIR / "dpwh_transparency_data.parquet"
-
     if parquet_path.exists():
         df = pd.read_parquet(parquet_path)
         for i, row in df.iterrows():
@@ -57,19 +66,23 @@ def ingest_knowledge(batch_size: int = 250) -> int:
                     continue
                 s = str(val)
                 parts.append(f"{col}: {s}")
-                # Chroma metadata only accepts str, int, float, or bool
-                if isinstance(val, (str, int, float, bool)) and len(s) <= 200:
-                    meta[str(col)] = val
+                scalar = _to_chroma_scalar(val)
+                if isinstance(scalar, (str, int, float, bool)) and len(str(scalar)) <= 200:
+                    meta[str(col)] = scalar
             if parts:
                 records.append((f"{parquet_path.name}::row::{i}", " | ".join(parts), meta))
+    else:
+        print(f"Warning: {parquet_path} not found; skipping parquet ingestion.")
 
     # 3. Upsert in batches so re-running won't duplicate rows
-    for start in range(0, len(records), batch_size):
+    total = len(records)
+    for start in range(0, total, batch_size):
         batch = records[start : start + batch_size]
         collection.upsert(
             ids=[r[0] for r in batch],
             documents=[r[1] for r in batch],
             metadatas=[r[2] for r in batch],
         )
+        print(f"Upserted {min(start + batch_size, total)} / {total}")
 
     return collection.count()
