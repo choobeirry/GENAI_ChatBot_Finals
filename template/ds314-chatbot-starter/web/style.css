@@ -39,6 +39,7 @@ body {
 
 
 /* SIDEBAR */
+/* SIDEBAR */
 
 #box1 {
     display: flex;
@@ -49,34 +50,36 @@ body {
     width: 230px;
     min-width: 230px;
 
-    padding: 20px;
+    padding: 15px 18px;
     border-radius: 10px;
+
+    overflow-y: auto; /* Safety net: allows scrolling on very short screens */
 }
 
 #box1 h2 {
     color: #174C53;
-    margin-bottom: 5px;
+    margin: 0 0 4px 0;
+}
+
+#box1 h3 {
+    color: #174C53;
+    font-size: 14px;
+    margin: 6px 0 4px 0;
 }
 
 #box1 p {
     color: #174C53;
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    margin: 4px 0;
 }
 
-
-/* MAIN CHAT */
-
-.main-chat {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1;
-    min-width: 0;
-    gap: 10px;
+#box1 hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid rgba(23, 76, 83, 0.3);
+    margin: 10px 0;
 }
-
-
-/* HEADER */
 /* HEADER */
 
 #box2 {
@@ -297,7 +300,7 @@ button:disabled {
 #reset {
     width: 100%;
     padding: 10px;
-    margin-top: 10px;
+    margin-top: auto; /* Pushes the button to the bottom of #box1 */
     background-color: #174C53;
     color: white;
     border: none;
@@ -305,7 +308,9 @@ button:disabled {
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
+    flex-shrink: 0; /* Prevents the button from shrinking */
 }
+
 
 #reset:hover {
     background-color: #103b40;
