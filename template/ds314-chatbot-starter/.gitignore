@@ -5,8 +5,5 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-<<<<<<< HEAD
-=======
-
+.chroma_dpwh
 .chroma_dpwh/
->>>>>>> 0ec6be54623c0d094c80f0040f02f54b726f1033
