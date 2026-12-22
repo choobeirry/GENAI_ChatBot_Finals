@@ -29,8 +29,12 @@ def decide(state):
     try:
         decision = choose(state)
     except Exception as error:
-        # Log the error type only. Provider exception text can contain sensitive data.
-        logger.warning("Model request failed (%s)", type(error).__name__)
+        logger.warning(
+            "Model request failed (%s, code=%s, status=%s)", 
+            type(error).__name__,
+            getattr(error, "code", None),
+            getattr(error, "status", None),
+        )
         return {"answer": "The model could not respond. Try again shortly or check the server settings."}
     return {"decision": decision, "answer": decision.get("answer", ""), "steps": state["steps"] + 1}
 
