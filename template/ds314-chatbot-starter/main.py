@@ -66,6 +66,7 @@ def chat(body: ChatInput, request: Request, response: Response):
         raise HTTPException(409, "Please wait for your previous message to finish.")
     try:
         result = reply(body.message, list(conversation.messages))
+        print("TOOLS USED:", result["tools"])
         conversation.remember(body.message, result["answer"])
         return result
     finally:
