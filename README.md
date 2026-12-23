@@ -72,17 +72,17 @@ cd template\ds314-chatbot-starter
 ```
 
 ### Create and activate the virtual environment
-```powershell
+```powershell (powershell)
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Install dependencies
+### Install dependencies (powershell)
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-### Create .env file
+### Create .env file (add file in IDE)
 ```
 # input here your api key to use for the chatbot
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -90,7 +90,7 @@ GEMINI_MODEL=gemini-3.1-flash-lite
 
 ```
 
-### Running the chatbot
+### Running the chatbot (powershell)
 ```powershell
 python main.py
 ```
