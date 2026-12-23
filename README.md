@@ -8,7 +8,9 @@ Submitted to: `Sir Kein Jake Culanggo` <br>
 <h1 align="center"> BantayBayan </h1>
 <h4 align="center">A Public Infrastructure Transparency Chatbot: Meet Kireah! </h4>
     
-<br><br>
+<br>
+
+
 BantayBayan helps Filipino citizens, students, researchers, and community groups access and understand government infrastructure project records. Its virtual assistant, **Kireah**, answers natural-language questions about budgets, contractors, locations, progress, and statuses and can answer in **English** (default), **Filipino**, and **Cebuano** depending on the user. <br><br>
 
 **What Kireah can do:** <br>
