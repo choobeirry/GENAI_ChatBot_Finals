@@ -1,59 +1,115 @@
-# Your Project Name
+***
 
-<!-- TODO: Write your chatbot's name, selected SDG, audience, purpose, and scope. -->
+Subject: `DS314 - Generative AI` <br>
+Made by: `Eleah Cabili & Kirsten Moog` <br>
+Submitted to: `Sir Kein Jake Culanggo` <br>
+***
 
-## First setup
+<h1 align="center"> BantayBayan </h1>
+<h4 align="center">A Public Infrastructure Transparency Chatbot: Meet Kireah! </h4>
+    
+<br><br>
+BantayBayan helps Filipino citizens, students, researchers, and community groups access and understand government infrastructure project records. Its virtual assistant, **Kireah**, answers natural-language questions about budgets, contractors, locations, progress, and statuses and can answer in **English** (default), **Filipino**, and **Cebuano** depending on the user. <br><br>
 
-Use Python 3.11 or 3.12. Open a terminal in the folder with main.py.
+**What Kireah can do:** <br>
+-  Searches projects by contract ID, location, status, or topic using ChromaDB with a Parquet fallback (`search_projects`).
+  - Summarizes project counts, total budget, and average budget by status and location (`summarize_projects`).
+  - Compares two or more exact contract IDs side by side (`compare_projects`).
+  - Flags missing fields and possible inconsistencies in project records (`check_record_discrepancies`).
+  - Explains technical terms in simple language and points users to official sources for further checking.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
+
+
+
+<br>
+This project aligns with **Sustainable Development Goal 16 (SDG 16): Peace, Justice, and Strong Institutions** by promoting public transparency and accountability. <br><br>
+
+***
+
+### Suggested Project/Repository Structure for this project when downloading:
+```text
+GENAI_ChatBot_Finals/
+├── Data Inspection and Data Cleaning/
+└── template/
+    └── ds314-chatbot-starter/
+        ├── .chroma_dpwh/
+        │   ├── 1a256d68-2030-406c-b807-d10e1bc9f.../
+        │   └── chroma.sqlite3
+        ├── .venv/
+        ├── agent/
+        ├── knowledge/
+        │   ├── .gitkeep
+        │   ├── cleaned_dpwh.parquet
+        │   ├── cleaned_dpwh.xls
+        │   ├── data_dictionary.md
+        │   ├── database.db
+        │   ├── dpwh_transparency_data.parquet
+        │   ├── official_sources.md
+        │   ├── project_status_guide.md
+        │   └── relevant_dataset_info.md
+        ├── tools/
+        ├── web/
+        ├── .env
+        ├── .gitignore
+        ├── main.py
+        └── requirements.txt
+```
+***
+### Download the large dataset file and follow the structure above:
+This is because some files are too large to be uploaded in the Github repository <br>
+ [Download the files here](https://drive.google.com/drive/folders/1xFpFvhfV_zmrGo6iHx90v9GJzfsKHM4j?usp=sharing)
+
+
+***
+<h2 align="center"> Setting Up the Project </h2>
+
+***
+ ### Open powershell in the right directory
+ ```powershell
+cd template\ds314-chatbot-starter
 ```
 
-Open http://127.0.0.1:8000/. Fill in agent/prompt.py and add your own Gemini key
-to the included .env file, then restart to enable model responses. The page displays a setup message
-until those fields are configured.
+### Create and activate the virtual environment
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-On macOS or Linux, create the environment with python3, use .venv/bin/python
-for installation and startup. The ZIP includes a blank .env file.
+### Install dependencies
+```powershell
+python -m pip install -r requirements.txt
+```
 
-## Where to build
+### Create .env file
+```
+# input here your api key to use for the chatbot
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.1-flash-lite
 
-- agent/prompt.py defines the purpose, scope, guardrails, and tool instructions.
-- knowledge/ holds your source material.
-- tools/retrieval.py is the place to implement your retrieval.
-- tools/registry.py registers tool descriptions, validated inputs, and functions.
-- agent/controller.py obtains model decisions and supplies recent context.
-- agent/workflow.py runs the graph and bounds its decisions.
-- agent/memory.py keeps recent history in the running process.
-- main.py connects browser messages to the workflow.
-- web/ contains the page, styling, and message handling.
+```
 
-Follow the TODO comments. Implement the retrieval and tools required by your
-project brief. The tool registry starts empty. Memory holds up to ten recent
-messages per browser session and resets on server restart or session expiry.
-New conversation clears that session's history.
+### Running the chatbot
+```powershell
+python main.py
+```
+After running this in the powershell, wait until the uviron URL is printed. Copy the URL and paste it on your browser to use the chatbot. <br>
+(e.g. http://127.0.0.1:8000)
+<br>
+<h4 align="center" style="font-weight:bold"> You can start chatting with Kireah now! </h4>
 
-<!-- TODO: Document sources, data preparation, tools, workflow, guardrails,
-test results, limitations, and each partner's contributions. -->
+***
 
-## Deployment
+<h2 align="center"> Documentation Report </h2>
 
-Put main.py and requirements.txt at the GitHub repository root.
-Create a Python web service on Render.
+The 
+[documentation report](https://docs.google.com/document/d/1-TJVUlzGihAE4g_aVcKn3NEUQ1YAD_kR/edit?usp=sharing&ouid=105414948115410705893&rtpof=true&sd=true) about the project
 
-- Build command: pip install -r requirements.txt
-- Start command: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
-- Set GEMINI_API_KEY in Render's environment variables.
-- Set GEMINI_MODEL there if you select a different model.
+***
 
-Keep .env out of GitHub. Test model access, quota, and your completed features
-before the demonstration.
+<h2 align="center"> Known Limitations </h2>
 
-<!-- TODO: Add your GitHub and deployed app links. -->
-
-The ZIP includes .env with an empty API key. Keep your filled-in .env private.
-Git ignores .env. If you download your project from GitHub later, create .env
-locally with GEMINI_API_KEY and GEMINI_MODEL before running it.
+- Data completeness & timeliness: Answers depend strictly on the available DPWH dataset, which may be incomplete or outdated.
+- No physical or legal verification: BantayBayan cannot verify whether a project is physically completed, assess construction quality, trace how public funds were actually used, or prove corruption/fraud from project records alone. Users should verify important findings through official government sources.
+- Dependency compatibility: Newer tokenizers versions can raise AttributeError: 'tokenizers.Tokenizer' object has no attribute 'enable_truncation' with ChromaDB's default embedding function; pinning tokenizers<0.22 (or upgrading chromadb) resolves this.
+- Parquet dependency: pyarrow is required to read .parquet files in knowledge/.
+- Session memory: Chat history is kept in memory (up to 10 recent messages per browser session) and resets when the server restarts or a new conversation is started.
