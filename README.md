@@ -71,8 +71,8 @@ This is because some files are too large to be uploaded in the Github repository
 cd template\ds314-chatbot-starter
 ```
 
-### Create and activate the virtual environment
-```powershell (powershell)
+### Create and activate the virtual environment (powershell)
+```powershell 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
